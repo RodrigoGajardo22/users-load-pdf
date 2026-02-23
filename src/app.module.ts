@@ -1,8 +1,15 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-import { UsersModule } from './users/users.module';
 import { ConfigModule } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { DataSourceConfig } from './config/data.source';
+import { UsersModule } from './users/users.module';
+import { ProjectsModule } from './projects/projects.module';
+import { UnidadesModule } from './unidades/unidades.module';
+import { RecursosModule } from './recursos/recursos.module';
+import { ExamenModule } from './examen/examen.module';
+import { UnidadesService } from './unidades/services/unidades.service';
+
+
 
 
 @Module({
@@ -11,8 +18,15 @@ import { ConfigModule } from '@nestjs/config';
       envFilePath:`.${process.env.NODE_ENV}.env`,
       isGlobal: true,
     }),
-    UsersModule
-  ]
+    TypeOrmModule.forRoot({...DataSourceConfig}),
+    UsersModule,
+    ProjectsModule,
+    UnidadesModule,
+    RecursosModule,
+    ExamenModule
+  ],
+  controllers: [],
+  providers: []
   
 })
 export class AppModule {}
