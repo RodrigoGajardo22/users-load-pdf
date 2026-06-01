@@ -18,6 +18,4 @@ CREATE TABLE usuario (
 
 */
 
-export interface IUser {
-    
-}
+export interface IUser {}

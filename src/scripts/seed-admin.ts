@@ -8,7 +8,7 @@ async function bootstrap() {
   const usersService = app.get(UsersService);
 
   const adminEmail = 'rodrigoarielgajardo@gmail.com'; // Tu email de perfil
-  
+
   try {
     const admin = await usersService.create({
       email: adminEmail,

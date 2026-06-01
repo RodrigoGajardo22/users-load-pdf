@@ -1,21 +1,23 @@
-import { IsString, IsEnum, IsUrl, IsUUID, IsOptional } from 'class-validator';
+import { IsString, IsEnum, IsUUID, IsOptional } from 'class-validator';
 
 export class CreateRecursoDto {
   @IsString()
   nombre: string;
 
-  @IsEnum(['pdf', 'video'])
+  @IsOptional()
+  @IsString()
+  descripcion?: string;
+
+  @IsEnum(['pdf'])
   tipo: string;
 
- @IsOptional()
+  @IsOptional()
   url?: string;
 
+  @IsOptional()
   @IsUUID()
-  unidadId: string; // Para vincularlo a la unidad correspondiente
-
-  @IsUUID()
-  autorId: string; // Por ahora lo enviamos manual hasta tener el JWT
+  unidadId?: string;
 
   @IsString()
-  unidadNombre: string; // Nuevo campo para la carpeta
+  unidadNombre: string;
 }

@@ -7,26 +7,25 @@ import { ProjectsModule } from './projects/projects.module';
 import { UnidadesModule } from './unidades/unidades.module';
 import { RecursosModule } from './recursos/recursos.module';
 import { ExamenModule } from './examen/examen.module';
-import { UnidadesService } from './unidades/services/unidades.service';
-
-
-
+import { AuthModule } from './auth/auth.module';
+import { SedesModule } from './sedes/sedes.module';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      envFilePath:`.${process.env.NODE_ENV}.env`,
+      envFilePath: `.${process.env.NODE_ENV}.env`,
       isGlobal: true,
     }),
-    TypeOrmModule.forRoot({...DataSourceConfig}),
+    TypeOrmModule.forRoot({ ...DataSourceConfig }),
     UsersModule,
     ProjectsModule,
     UnidadesModule,
     RecursosModule,
-    ExamenModule
+    ExamenModule,
+    AuthModule,
+    SedesModule,
   ],
   controllers: [],
-  providers: []
-  
+  providers: [],
 })
 export class AppModule {}

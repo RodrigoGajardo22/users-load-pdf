@@ -1,6 +1,6 @@
-import { BaseEntity } from "../../config/base.entity";
-import { Column, Entity, OneToMany } from "typeorm";
-import { Recurso } from "../../unidades/entities/recurso.entity";
+import { BaseEntity } from '../../config/base.entity';
+import { Column, Entity, OneToMany } from 'typeorm';
+import { Recurso } from '../../unidades/entities/recurso.entity';
 
 @Entity('users')
 export class User extends BaseEntity {

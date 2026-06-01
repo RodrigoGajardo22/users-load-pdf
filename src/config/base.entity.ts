@@ -1,9 +1,9 @@
-import { 
-  PrimaryGeneratedColumn, 
-  CreateDateColumn, 
-  UpdateDateColumn, 
-  ManyToOne, 
-  JoinColumn 
+import {
+  PrimaryGeneratedColumn,
+  CreateDateColumn,
+  UpdateDateColumn,
+  ManyToOne,
+  JoinColumn,
 } from 'typeorm';
 
 export abstract class BaseEntity {
@@ -15,5 +15,4 @@ export abstract class BaseEntity {
 
   @UpdateDateColumn()
   updatedAt: Date;
-
 }

@@ -1,4 +1,5 @@
 export enum ROLES {
-    ADMIN = 'admin',
-    BASIC = 'basic',
+  ADMIN = 'admin',
+  PARCIAL_ADMIN = 'parcial_admin',
+  BASIC = 'basic',
 }
